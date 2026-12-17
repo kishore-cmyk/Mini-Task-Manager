@@ -1,0 +1,37 @@
+:root {
+  --bg: #eef2f1; --surface: #ffffff; --text: #1c2b2a; --muted: #5d706e;
+  --line: #d5dedd; --accent: #0f766e; --accent-ink: #ffffff;
+  --danger: #b42318; --done: #8aa09e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101a19; --surface: #182423; --text: #e6f0ee; --muted: #93a9a6;
+    --line: #2b3d3b; --accent: #2dd4bf; --accent-ink: #06201d;
+    --danger: #f97066; --done: #62807c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; min-height: 100vh;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 40px 18px; }
+h1 { font-size: 1.7rem; margin: 0 0 20px; letter-spacing: -0.01em; }
+.counts { display: flex; gap: 12px; margin-bottom: 18px; }
+.count { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.count b { display: block; font-size: 1.6rem; line-height: 1.1; }
+.count span { color: var(--muted); font-size: 0.9rem; }
+.add { display: flex; gap: 8px; margin-bottom: 18px; }
+.add input { flex: 1; min-width: 0; padding: 12px 14px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.add input:focus, .btn:focus-visible, .item input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 0 18px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item input { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; flex: none; }
+.item label { flex: 1; overflow-wrap: anywhere; cursor: pointer; }
+.item.done label { text-decoration: line-through; color: var(--done); }
+.del { background: none; border: 0; color: var(--danger); font: inherit; cursor: pointer; padding: 6px 8px; border-radius: 6px; }
+.del:hover { text-decoration: underline; }
+.empty { padding: 22px 14px; color: var(--muted); text-align: center; }
